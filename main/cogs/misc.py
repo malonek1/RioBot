@@ -179,9 +179,9 @@ class Misc(commands.Cog):
             name="RESET GAME:",
             value='In the event that a ranked/tournament game crashes or desyncs, use the "Fast Reset" feature in Rio to jump right back into the game.\n'
             "The checkbox can be found at the bottom of the netplay lobby, or under the Rio Config menu in the main Rio window.\n"
-            "To use it, ensure the game mode and players are the same as the crashed game, and then both players just need to keep pressing A to advance through the menus. Ignore the graphics in the menus - the correct info will be loaded in the background.\n"
-            "The game will resume from the pitch before the crash/desync happened. Depending on the nature of the crash/desync, the players can agree to recrease the subsequent event manually.\n"
-            "There are some cases where the Fast Reset may not work properly, such as if the crash/desync happened during a pitch. In these cases, please refer to the guide below for how to manually reset the game:\n",
+            "To use it, ensure the game mode and players are the same as the crashed game. Launch and the window should load straight into the game.\n"
+            "The game will resume from the pitch before the crash/desync happened. Depending on the nature of the crash/desync, the players can agree to recreate the subsequent event manually.\n"
+            "If you experience issues with the Fast Reset, please report the issue to the dev team, and refer to the guide below in the meantime for how to manually reset the game:\n",
         )
         embed.set_image(
             url="https://cdn.discordapp.com/attachments/634046643330613248/947262814261755994/Rio_Crash_Reset_Guide_3.png"
@@ -282,7 +282,24 @@ class Misc(commands.Cog):
         embed = discord.Embed()
         embed.add_field(
             name="PROJECT RIO:",
-            value="Project Rio is a custom build of Dolphin Emulator built specifically for Mario Superstar Baseball. It contains optimized online play, automatic stat tracking, built-in gecko codes, and an in-progress web-app.\n\nYou can download it here: <:ProjectRio:866436395349180416>\n> <https://www.projectrio.online/>",
+            value="Project Rio is a custom build of Dolphin Emulator built specifically for Mario Superstar Baseball. "
+            "It contains optimized online play, automatic stat tracking, built-in gecko codes, and an in-progress web-app.\n\n"
+            "You can download it here: <:ProjectRio:866436395349180416>\n> <https://www.projectrio.online/>",
+        )
+        await ctx.send(embed=embed)
+
+    # how to update project rio
+    @commands.command(help="how to update project rio to the latest version")
+    @commands.cooldown(1, 2, commands.BucketType.user)
+    async def update(self, ctx):
+        embed = discord.Embed()
+        embed.add_field(
+            name="UPDATING PROJECT RIO:",
+            value='Project Rio can update itself. When a new version is out, Rio shows an "Update available" window on startup. Click **Install Update**, or tick "Update after closing Rio" to install it once you\'re done playing.\n\n'
+            "To check yourself, open Rio and go to **Help > Check for Updates...**\n\n"
+            "**On 2.2.0 or older?** Those versions can't find the new release on their own. Download the latest version once manually, and Rio will update itself going forward:\n"
+            "> <https://github.com/ProjectRio/client/releases/latest>\n\n"
+            "**NOTES**:\n-Your settings, Rio key and stat files are kept when you update\n-Don't close Rio while an update is installing",
         )
         await ctx.send(embed=embed)
 
@@ -295,7 +312,7 @@ class Misc(commands.Cog):
             name="GECKO CODES:",
             value="Gecko Codes allow modders to inject their own assembly code into the game in order to create all of the mods we use.\n\n"
             'You can change which gecko codes are active by opening Project Rio and clicking the "Gecko Code" tab on the top of the window. Simply checko off which mods you want to use. You can obtain all of out gecko codes by clicking "Download Codes" at the bottom right corner of the Gecko Codes window.\n\n'
-            '**NOTES**:\n-Do **NOT** disable any code which is labeled as "Required" otherwise many Project Rio functionalites will not work\n-If you run into bugs when using gecko codes, you may have too many turned on. Try turning off the Netplay Event Code\n-The Netplay Event Code is used for making online competitive games easy to set up. It is only required for ranked online games',
+            "**NOTES**:\n-If you run into bugs when using gecko codes, you may have too many turned on. Try turning off the Netplay Event Code\n-The Netplay Event Code is used for making online competitive games easy to set up. It is only required for ranked online games",
         )
         await ctx.send(embed=embed)
 
